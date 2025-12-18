@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoneyGo - Finanzas Jóvenes</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e5e7eb;
+    }
+    header {
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.3rem;
+    }
+    header p {
+      color: #9ca3af;
+    }
+    main {
+      padding: 1rem;
+      max-width: 420px;
+      margin: auto;
+    }
+    .card {
+      background: #020617;
+      border-radius: 20px;
+      padding: 1.3rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      margin-bottom: 1.2rem;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+    label {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      display: block;
+      margin-top: 0.8rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 0.3rem;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      background: #1e293b;
+      color: white;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      margin-top: 1rem;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 14px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .resultado {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    .badge {
+      display: inline-block;
+      background: #22c55e;
+      color: #052e16;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin-left: 0.4rem;
+    }
+    ul {
+      padding-left: 1.1rem;
+      font-size: 0.95rem;
+      color: #d1d5db;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💸 MoneyGo</h1>
+    <p>Controla tu dinero, sin estrés</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Tu mes en números <span class="badge">Estudiantes</span></h2>
+
+      <label>Ingreso mensual</label>
+      <input type="number" id="ingreso" placeholder="Ej. 3000" />
+
+      <label>Gastos del mes</label>
+      <input type="number" id="gastos" placeholder="Ej. 2100" />
+
+      <button onclick="calcular()">Ver mi balance</button>
+
+      <div class="resultado" id="resultado"></div>
+    </div>
+
+    <div class="card">
+      <h2>Tips rápidos de ahorro</h2>
+      <ul>
+        <li>Ahorra primero, gasta después.</li>
+        <li>Evita compras impulsivas online.</li>
+        <li>Usa efectivo para controlar mejor tus gastos.</li>
+        <li>Si puedes, guarda mínimo el 10%.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Consejo para ti</h2>
+      <p id="consejo">Ingresa tus datos y recibe un consejo personalizado.</p>
+    </div>
+  </main>
+
+  <footer>
+    MoneyGo © 2025 · Finanzas reales para jóvenes
+  </footer>
+
+  <script>
+    function calcular() {
+      const ingreso = Number(document.getElementById('ingreso').value);
+      const gastos = Number(document.getElementById('gastos').value);
+      const resultado = document.getElementById('resultado');
+      const consejo = document.getElementById('consejo');
+
+      if (ingreso <= 0) {
+        resultado.textContent = 'Ingresa un monto válido 👀';
+        consejo.textContent = '';
+        return;
+      }
+
+      const ahorro = ingreso - gastos;
+
+      resultado.textContent = Te quedan $${ahorro} este mes;
+
+      if (ahorro < 0) {
+        consejo.textContent = 'Estás gastando más de lo que ganas. Reduce gastos pequeños como antojos o apps.';
+      } else if (ahorro < ingreso * 0.1) {
+        consejo.textContent = 'Vas justo. Intenta guardar aunque sea un poco cada semana.';
+      } else {
+        consejo.textContent = '¡Buen manejo! Considera crear un fondo para emergencias o metas.';
+      }
+    }
+  </script>
+</body>
+</html>
